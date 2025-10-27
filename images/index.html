@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen PC Builds | High-Performance Gaming Rigs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #00ffff;
+            --secondary: #ff00ff;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --light: #f0f0f0;
+            --gray: #888;
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Full Page Background Video */
+        .fullpage-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.4;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Overlay for better text readability */
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 10, 10, 0.85) 0%, rgba(5, 5, 5, 0.9) 100%);
+            z-index: -1;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 10, 0.9);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 1.1s;
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.6);
+        }
+
+        /* Prebuilds Section */
+        .prebuilds {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .prebuilds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .prebuild-card {
+            background: linear-gradient(145deg, rgba(17, 17, 17, 0.9), rgba(10, 10, 10, 0.9));
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .prebuild-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .prebuild-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2);
+            border-color: var(--primary);
+        }
+
+        .prebuild-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .prebuild-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .prebuild-card:hover .prebuild-image img {
+            transform: scale(1.1);
+        }
+
+        .prebuild-content {
+            padding: 1.5rem;
+        }
+
+        .prebuild-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .prebuild-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .prebuild-specs {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .prebuild-specs li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .prebuild-specs i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .prebuild-button {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: #333;
+            border: 2px solid #555;
+            color: #888;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: var(--transition);
+            cursor: not-allowed;
+        }
+
+        .prebuild-button:hover {
+            background: #333;
+            color: #888;
+            transform: none;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(17, 17, 17, 0.7);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-top: 0.2rem;
+        }
+
+        /* Components Section */
+        .components {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .component-card {
+            background: linear-gradient(145deg, rgba(17, 17, 17, 0.9), rgba(10, 10, 10, 0.9));
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .component-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .component-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2);
+            border-color: var(--primary);
+        }
+
+        .component-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .component-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .component-card:hover .component-image img {
+            transform: scale(1.1);
+        }
+
+        .component-content {
+            padding: 1.5rem;
+        }
+
+        .component-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .component-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .component-button {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: #333;
+            border: 2px solid #555;
+            color: #888;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: var(--transition);
+            cursor: not-allowed;
+        }
+
+        .component-button:hover {
+            background: #333;
+            color: #888;
+            transform: none;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(17, 17, 17, 0.7);
+            padding: 1rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-details i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .contact-form {
+            background: linear-gradient(145deg, rgba(17, 17, 17, 0.9), rgba(10, 10, 10, 0.9));
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: var(--light);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(5, 5, 5, 0.95);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 255, 0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Full Page Background Video -->
+    <video class="fullpage-video" autoplay muted loop>
+        <source src="https://www.pexels.com/video/person-working-on-an-apple-macbook-854213/" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">NextGen PC</div>
+            <nav class="nav-links">
+                <a class="active" onclick="showPage('home')">Home</a>
+                <a onclick="showPage('prebuilds')">Prebuilds</a>
+                <a onclick="showPage('components')">Components</a>
+                <a onclick="showPage('about')">About</a>
+                <a onclick="showPage('contact')">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>UNLEASH <span>EXTREME</span> PERFORMANCE</h1>
+            <p>Custom-built gaming rigs with cutting-edge components and stunning RGB lighting</p>
+            <a class="cta-button pulse" onclick="showPage('prebuilds')">Explore Builds</a>
+        </div>
+    </section>
+
+    <!-- Prebuilds Page -->
+    <section id="prebuilds" class="page">
+        <div class="prebuilds">
+            <h2 class="section-title">PREMIUM PREBUILDS</h2>
+            <div class="prebuilds-grid">
+                <!-- Prebuild 1 -->
+                <div class="prebuild-card">
+                    <div class="prebuild-image">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1142&q=80" alt="Quantum Xtreme">
+                    </div>
+                    <div class="prebuild-content">
+                        <h3 class="prebuild-title">QUANTUM XTREME</h3>
+                        <div class="prebuild-price">$3,499</div>
+                        <ul class="prebuild-specs">
+                            <li><i class="fas fa-microchip"></i> Intel Core i9-13900K</li>
+                            <li><i class="fas fa-memory"></i> 64GB DDR5 RAM</li>
+                            <li><i class="fas fa-desktop"></i> NVIDIA RTX 4090</li>
+                            <li><i class="fas fa-hdd"></i> 2TB NVMe SSD + 4TB HDD</li>
+                        </ul>
+                        <a class="prebuild-button">Customize & Buy</a>
+                    </div>
+                </div>
+
+                <!-- Prebuild 2 -->
+                <div class="prebuild-card">
+                    <div class="prebuild-image">
+                        <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Nebula Pro">
+                    </div>
+                    <div class="prebuild-content">
+                        <h3 class="prebuild-title">NEBULA PRO</h3>
+                        <div class="prebuild-price">$2,799</div>
+                        <ul class="prebuild-specs">
+                            <li><i class="fas fa-microchip"></i> AMD Ryzen 9 7900X</li>
+                            <li><i class="fas fa-memory"></i> 32GB DDR5 RAM</li>
+                            <li><i class="fas fa-desktop"></i> NVIDIA RTX 4080</li>
+                            <li><i class="fas fa-hdd"></i> 1TB NVMe SSD + 2TB HDD</li>
+                        </ul>
+                        <a class="prebuild-button">Customize & Buy</a>
+                    </div>
+                </div>
+
+                <!-- Prebuild 3 -->
+                <div class="prebuild-card">
+                    <div class="prebuild-image">
+                        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Cyber Vanguard">
+                    </div>
+                    <div class="prebuild-content">
+                        <h3 class="prebuild-title">CYBER VANGUARD</h3>
+                        <div class="prebuild-price">$2,199</div>
+                        <ul class="prebuild-specs">
+                            <li><i class="fas fa-microchip"></i> Intel Core i7-13700K</li>
+                            <li><i class="fas fa-memory"></i> 32GB DDR5 RAM</li>
+                            <li><i class="fas fa-desktop"></i> NVIDIA RTX 4070 Ti</li>
+                            <li><i class="fas fa-hdd"></i> 1TB NVMe SSD + 2TB HDD</li>
+                        </ul>
+                        <a class="prebuild-button">Customize & Buy</a>
+                    </div>
+                </div>
+
+                <!-- Prebuild 4 -->
+                <div class="prebuild-card">
+                    <div class="prebuild-image">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1142&q=80" alt="Apex Elite">
+                    </div>
+                    <div class="prebuild-content">
+                        <h3 class="prebuild-title">APEX ELITE</h3>
+                        <div class="prebuild-price">$1,899</div>
+                        <ul class="prebuild-specs">
+                            <li><i class="fas fa-microchip"></i> AMD Ryzen 7 7700X</li>
+                            <li><i class="fas fa-memory"></i> 16GB DDR5 RAM</li>
+                            <li><i class="fas fa-desktop"></i> NVIDIA RTX 4060 Ti</li>
+                            <li><i class="fas fa-hdd"></i> 1TB NVMe SSD</li>
+                        </ul>
+                        <a class="prebuild-button">Customize & Buy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Page -->
+    <section id="components" class="page">
+        <div class="components">
+            <h2 class="section-title">PREMIUM COMPONENTS</h2>
+            <div class="components-grid">
+                <!-- Component 1 -->
+                <div class="component-card">
+                    <div class="component-image">
+                        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="NVIDIA RTX 4090">
+                    </div>
+                    <div class="component-content">
+                        <h3 class="component-title">NVIDIA RTX 4090</h3>
+                        <div class="component-price">$1,599</div>
+                        <p>24GB GDDR6X, DLSS 3, Ray Tracing</p>
+                        <a class="component-button">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Component 2 -->
+                <div class="component-card">
+                    <div class="component-image">
+                        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Intel Core i9-13900K">
+                    </div>
+                    <div class="component-content">
+                        <h3 class="component-title">Intel Core i9-13900K</h3>
+                        <div class="component-price">$589</div>
+                        <p>24 Cores, 5.8GHz Boost</p>
+                        <a class="component-button">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Component 3 -->
+                <div class="component-card">
+                    <div class="component-image">
+                        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Corsair Dominator RAM">
+                    </div>
+                    <div class="component-content">
+                        <h3 class="component-title">Corsair Dominator RAM</h3>
+                        <div class="component-price">$299</div>
+                        <p>32GB DDR5 6000MHz</p>
+                        <a class="component-button">Add to Cart</a>
+                    </div>
+                </div>
+
+                <!-- Component 4 -->
+                <div class="component-card">
+                    <div class="component-image">
+                        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Samsung 990 Pro SSD">
+                    </div>
+                    <div class="component-content">
+                        <h3 class="component-title">Samsung 990 Pro SSD</h3>
+                        <div class="component-price">$189</div>
+                        <p>2TB NVMe M.2</p>
+                        <a class="component-button">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <div class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>ABOUT NEXTGEN PC BUILDS</h2>
+                    <p>We specialize in creating high-performance custom gaming PCs that push the boundaries of technology and design. Each build is meticulously crafted with premium components and cutting-edge cooling solutions.</p>
+                    <p>Our team of experts ensures every system is optimized for peak performance in gaming, content creation, and professional workloads.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-rocket"></i>
+                            <div>
+                                <h4>Extreme Performance</h4>
+                                <p>Optimized for maximum FPS and responsiveness</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-palette"></i>
+                            <div>
+                                <h4>Custom Aesthetics</h4>
+                                <p>Fully customizable RGB lighting and themes</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Premium Warranty</h4>
+                                <p>3-year comprehensive warranty on all builds</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tools"></i>
+                            <div>
+                                <h4>Expert Support</h4>
+                                <p>24/7 technical support and troubleshooting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="contact">
+            <h2 class="section-title">CONTACT US</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Have questions about our builds or need custom configuration advice? Reach out to our expert team.</p>
+                    <ul class="contact-details">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA 94025</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@nextgenpc.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM PST</li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NextGen PC Builds</h3>
+                <p>Creating the ultimate gaming experiences with cutting-edge technology and stunning design.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('prebuilds')">Prebuilds</a></li>
+                    <li><a onclick="showPage('components')">Components</a></li>
+                    <li><a onclick="showPage('about')">About Us</a></li>
+                    <li><a onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates on new builds and special offers.</p>
+                <div class="form-group">
+                    <input type="email" placeholder="Your email address">
+                </div>
+                <button class="submit-button">Subscribe</button>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 NextGen PC Builds. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`.nav-links a[onclick="showPage('${pageId}')"]`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Animation on scroll for cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.prebuild-card, .component-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+
+            // Contact form submission
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>

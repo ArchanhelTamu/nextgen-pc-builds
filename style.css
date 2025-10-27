@@ -1,0 +1,69 @@
+/* Background video */
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* Portfolio flashy section */
+.portfolio.flashy, .about.flashy {
+    position: relative;
+    color: #fff;
+    overflow: hidden;
+    padding: 5rem 5%;
+}
+
+/* Portfolio card hover animation */
+.portfolio-item {
+    background: rgba(0,0,0,0.6);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.portfolio-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Demo button */
+.demo-btn {
+    background: grey;
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    cursor: not-allowed;
+    margin-right: 0.5rem;
+}
+
+/* View button */
+.view-btn {
+    padding: 0.8rem 1.5rem;
+    background: #ffd700;
+    color: #333;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.view-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Section Titles */
+.section-title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #ffd700;
+}
+
+.section-title p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
